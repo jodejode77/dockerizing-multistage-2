@@ -1,0 +1,9 @@
+FROM hello-system:latest AS build
+
+WORKDIR /app
+
+COPY go.mod ./
+RUN go mod download
+
+COPY helloworld.go ./
+RUN go build -o hello-app helloworld.go
